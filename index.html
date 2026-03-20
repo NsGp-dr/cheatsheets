@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheat Sheets - Matemáticas y Más</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #0f0f23;
+            --color-surface: #1a1a2e;
+            --color-accent: #ff6b35;
+            --color-accent-2: #f7931e;
+            --color-accent-3: #00d4aa;
+            --color-text: #e8eaf0;
+            --color-text-dim: #9ba3b8;
+            --color-border: #2a3145;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1234 50%, #0f1a2e 100%);
+            color: var(--color-text);
+            font-family: 'Archivo', sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 50%, var(--color-accent-3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--color-text-dim);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+
+        .description {
+            max-width: 600px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--color-text-dim);
+            animation: fadeInDown 0.8s ease-out 0.4s both;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            animation: fadeInDown 0.8s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'DM Serif Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-3));
+            border-radius: 2px;
+        }
+
+        .cheat-sheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .cheat-sheet-card {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            animation: cardAppear 0.6s ease-out both;
+        }
+
+        .cheat-sheet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2), var(--color-accent-3));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .cheat-sheet-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .cheat-sheet-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cheat-sheet-card:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cheat-sheet-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--color-accent);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.3);
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .cheat-sheet-card:nth-child(1) { animation-delay: 0.1s; }
+        .cheat-sheet-card:nth-child(2) { animation-delay: 0.2s; }
+        .cheat-sheet-card:nth-child(3) { animation-delay: 0.3s; }
+        .cheat-sheet-card:nth-child(4) { animation-delay: 0.4s; }
+        .cheat-sheet-card:nth-child(5) { animation-delay: 0.5s; }
+        .cheat-sheet-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--color-accent-2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-description {
+            color: var(--color-text-dim);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tag {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--color-accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .coming-soon {
+            opacity: 0.5;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .coming-soon::before {
+            content: 'Próximamente';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--color-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .github-section {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            margin: 60px 0;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .github-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .github-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-dim);
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            color: var(--color-accent-2);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--color-accent);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .cheat-sheets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cheat Sheets</h1>
+            <p class="subtitle">Matemáticas & Ciencias</p>
+            <p class="description">
+                Colección curada de guías de estudio visuales y completas. 
+                Creadas para estudiantes y profesores que buscan recursos didácticos de alta calidad.
+            </p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Cheat Sheets</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Por Venir</div>
+                </div>
+            </div>
+        </header>
+
+        <h2 class="section-title">Cálculo</h2>
+        <div class="cheat-sheets-grid">
+            <a href="integracion.html" class="cheat-sheet-card">
+                <span class="card-icon">∫</span>
+                <h3 class="card-title">Integración</h3>
+                <p class="card-description">
+                    Guía completa sobre integrales indefinidas y definidas, métodos de integración, 
+                    propiedades fundamentales y aplicaciones.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Cálculo I</span>
+                    <span class="tag">Integral</span>
+                    <span class="tag">Métodos</span>
+                </div>
+            </a>
+
+            <div class="cheat-sheet-card coming-soon">
+                <span class="card-icon">d/dx</span>
+                <h3 class="card-title">Derivación</h3>
+                <p class="card-description">
+                    Reglas de derivación, derivadas de funciones elementales, 
+                    aplicaciones y problemas de optimización.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Cálculo I</span>
+                    <span class="tag">Derivadas</span>
+                </div>
+            </div>
+
+            <div class="cheat-sheet-card coming-soon">
+                <span class="card-icon">lim</span>
+                <h3 class="card-title">Límites</h3>
+                <p class="card-description">
+                    Definición formal, propiedades, límites laterales, 
+                    infinitos e indeterminaciones.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Cálculo I</span>
+                    <span class="tag">Límites</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Álgebra Lineal</h2>
+        <div class="cheat-sheets-grid">
+            <div class="cheat-sheet-card coming-soon">
+                <span class="card-icon">📐</span>
+                <h3 class="card-title">Matrices</h3>
+                <p class="card-description">
+                    Operaciones con matrices, determinantes, inversas, 
+                    sistemas de ecuaciones lineales.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Álgebra Lineal</span>
+                    <span class="tag">Matrices</span>
+                </div>
+            </div>
+
+            <div class="cheat-sheet-card coming-soon">
+                <span class="card-icon">→</span>
+                <h3 class="card-title">Vectores</h3>
+                <p class="card-description">
+                    Espacios vectoriales, dependencia lineal, 
+                    bases, transformaciones lineales.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Álgebra Lineal</span>
+                    <span class="tag">Vectores</span>
+                </div>
+            </div>
+
+            <div class="cheat-sheet-card coming-soon">
+                <span class="card-icon">λ</span>
+                <h3 class="card-title">Valores Propios</h3>
+                <p class="card-description">
+                    Eigenvalores, eigenvectores, diagonalización, 
+                    aplicaciones en sistemas dinámicos.
+                </p>
+                <div class="card-meta">
+                    <span class="tag">Álgebra Lineal</span>
+                    <span class="tag">Avanzado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="github-section">
+            <h2 style="font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 20px; color: var(--color-text);">
+                Contribuye al Proyecto
+            </h2>
+            <p style="color: var(--color-text-dim); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Este es un proyecto de código abierto. Si encuentras errores, tienes sugerencias 
+                o quieres contribuir con nuevos cheat sheets, ¡eres bienvenido!
+            </p>
+            <a href="https://github.com/NsGp-dr/cheatsheets" class="github-button" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                Ver en GitHub
+            </a>
+        </div>
+
+        <footer>
+            <p><strong>Cheat Sheets</strong> - Recursos educativos de alta calidad</p>
+            <p>Creado con 💜 para estudiantes y profesores</p>
+            <div class="footer-links">
+                <a href="https://github.com/NsGp-dr" class="footer-link">GitHub</a>
+                <a href="#" class="footer-link">Sobre el Proyecto</a>
+                <a href="#" class="footer-link">Contribuir</a>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.85rem;">
+                © 2026 - Licencia abierta para uso educativo
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
